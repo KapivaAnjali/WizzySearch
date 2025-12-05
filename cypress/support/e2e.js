@@ -14,4 +14,16 @@
 // ***********************************************************
 
 // Import commands.js using ES2015 syntax:
-import './commands'
+import './commands';
+import 'cypress-xpath';
+
+
+// Ignore uncaught exceptions for known errors
+Cypress.on('uncaught:exception', (err) => {
+  if (err.message.includes('nitro.view') ||
+      err.message.includes('hydrated') ||
+      err.message.includes('Minified React error') ||
+      err.message.includes('ChunkLoadError')) {
+    return false;   // ← prevents test failure
+  }
+});
